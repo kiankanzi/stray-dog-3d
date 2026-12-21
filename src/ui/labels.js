@@ -29,7 +29,7 @@ export function createLabels(container, world) {
   for (const who of ['spooner', 'bashiri']) {
     const t = totals(who);
     const name = who === 'spooner' ? 'Spooner, 1979' : 'Bashiri, 1995';
-    add('walls', a.walls[who], `<b>${name}</b>${t.conservation} kept, ${t.substitution} replaced`, 'is-wall');
+    add('walls', a.walls[who], `<b>${name}</b>conservation ${t.conservation}, substitution ${t.substitution}`, 'is-wall');
   }
 
   add('food', a.bowls, fa('شیربرنج'), 'is-fa');

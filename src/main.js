@@ -2,6 +2,7 @@ import '@fontsource-variable/markazi-text';
 import * as THREE from 'three';
 import { STOPS } from './data/stops.js';
 import { createWorld, DEFAULT_PARAMS } from './world/world.js';
+import { PLACES } from './world/town.js';
 import { clamp01, easeInOut, lerp } from './world/util.js';
 import { createLabels } from './ui/labels.js';
 import { createAppendix } from './ui/appendix.js';
@@ -229,6 +230,7 @@ async function boot() {
         start: performance.now(),
         duration,
         lift: distance > 16 ? Math.min(12, distance * 0.1) : 0,
+        swerve: aroundTheTree(current.pos, to.pos),
       };
     }
     orbit.targetYaw = 0;
@@ -238,6 +240,26 @@ async function boot() {
     updateRoute();
     if (!first) window.history.replaceState(null, '', `#/${index + 1}`);
     if (!options.silent) sync.send(index);
+  }
+
+  // A straight flight across the square would pass through the plane tree, so bend the path around it.
+  function aroundTheTree(a, b) {
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const length2 = dx * dx + dz * dz;
+    if (length2 < 4) return null;
+    const u = ((PLACES.tree.x - a.x) * dx + (PLACES.tree.z - a.z) * dz) / length2;
+    if (u < 0.12 || u > 0.88) return null;
+    const ox = a.x + u * dx - PLACES.tree.x;
+    const oz = a.z + u * dz - PLACES.tree.z;
+    const d = Math.hypot(ox, oz);
+    const clear = 10.5;
+    if (d >= clear) return null;
+    const length = Math.sqrt(length2);
+    const nx = d > 0.05 ? ox / d : -dz / length;
+    const nz = d > 0.05 ? oz / d : dx / length;
+    const push = (clear - d) * Math.min(2.2, 1 / Math.sin(Math.PI * u));
+    return { x: nx * push, z: nz * push };
   }
 
   const next = () => goTo(index + 1);
@@ -382,6 +404,10 @@ async function boot() {
       const e = easeInOut(k);
       current.pos.lerpVectors(flight.from.pos, flight.to.pos, e);
       current.pos.y += Math.sin(Math.PI * e) * flight.lift;
+      if (flight.swerve) {
+        current.pos.x += Math.sin(Math.PI * e) * flight.swerve.x;
+        current.pos.z += Math.sin(Math.PI * e) * flight.swerve.z;
+      }
       current.look.lerpVectors(flight.from.look, flight.to.look, e);
       current.fov = lerp(flight.from.fov, flight.to.fov, e);
       current.tod = lerp(flight.from.tod, flight.to.tod, e);

@@ -117,7 +117,8 @@ export const STOPS = [
       <h1>An analysis of culture-specific items in Sadeq Hedayat’s “The Stray Dog” and its English translations by Brian Spooner and Iraj Bashiri</h1>
       <p class="byline">Kian Kanzi</p>
       <p class="affil">Allameh Tabataba’i University, Department of English Translation Studies<br>
-      Comparative Analysis of Translated Islamic Texts II, Fall 2026</p>`,
+      Comparative Analysis of Translated Islamic Texts II, Fall 2026</p>
+      <p class="hint">Press the right arrow key, or click the square, to walk in.</p>`,
     notes: `Culture-specific items are words and phrases tied to the daily life, beliefs and habits of one culture, with no ready equivalent in another. Each time one appears, the translator must decide whether to keep it, explain it, or replace it with something the reader already knows. These decisions matter most when the meaning of the text depends on the items. This talk stays in the place where the story happens: the square of Varamin, a small town south of Tehran.`,
   },
   {
@@ -228,7 +229,7 @@ export const STOPS = [
       <h2>Spooner replaces more, Bashiri keeps more</h2>
       ${strategyTable()}
       <p>The two translators use the same strategy for 10 items and different strategies for 15.</p>
-      <p class="fine legend"><span><i class="dot dot-kept"></i>glazed brick: an item kept</span> <span><i class="dot dot-replaced"></i>mud brick: an item replaced</span> <span><i class="dot dot-deleted"></i>outline: an item deleted</span></p>`,
+      <p class="fine legend"><span><i class="dot dot-kept"></i>glazed brick: conservation</span> <span><i class="dot dot-replaced"></i>mud brick: substitution</span> <span><i class="dot dot-deleted"></i>outline: deletion, a form of substitution</span></p>`,
     notes: `Table 2 of the paper. Spooner uses conservation for 11 items, 44 percent, and substitution for 14, 56 percent. Bashiri uses conservation for 17 items, 68 percent, and substitution for 8, 32 percent. Bashiri’s most frequent strategy is linguistic translation, with 11 items. In Spooner, linguistic translation and absolute universalization are equal, with 7 items each. Spooner deletes two items and Bashiri none. Each wall has 25 bricks, one for each rendering.`,
   },
   {
