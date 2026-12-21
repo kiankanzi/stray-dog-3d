@@ -5,9 +5,24 @@ A guided 3D presentation of a term paper by Kian Kanzi:
 
 **Open it here: https://kiankanzi.github.io/stray-dog-3d/**
 
-The talk takes place where the story does, in the square of Varamin. Eighteen stops move the camera around a low-poly model of the square (the plane tree, the shops, the water channel, the tower, the dog), and the light goes from noon to dusk as the argument goes from the introduction to the conclusion.
+The talk takes place where the story does, in the square of Varamin. Nineteen stops move the camera around a low-poly model of the square (the plane tree, the shops, the water channel, the tower, the dog), and the light goes from noon to dusk as the argument goes from the introduction to the conclusion.
+
+Each slide carries a headline, a graphic and at most one short line. The full explanation of every stop is in its notes (`N`) and in the presenter view (`P`).
 
 Turquoise means one thing everywhere: a Persian item that survives in the English text. Plain mud means an item that was replaced.
+
+## The graphics
+
+One brick is one rendering, in the scene and on the slides.
+
+| Stop | What it shows |
+| --- | --- |
+| Table 1 | 25 markers standing where each item belongs in the square. Point at a category to light up its items. |
+| Item by item | Table A1 as 25 pairs of bricks, Spooner's on the left and Bashiri's on the right, joined where the two use the same strategy. Point at a pair to read both renderings. The same pairs stand over the square. |
+| Table 2 | Two rows of 25 bricks, a mirrored bar chart of the eight strategies, and two brick walls in the square. |
+| Every example | A small eight-step scale under each rendering shows its strategy: further right means more intervention. |
+| Discussion | How many of the kept items are plain linguistic translation, and which Persian words reach the English text. |
+| Conclusion | A grid of place and people against Spooner and Bashiri, showing where each puts the foreign marks. |
 
 ## Presenting
 
@@ -26,7 +41,7 @@ A clicker that sends `PageDown` and `PageUp` works as it does with slides.
 
 **Presenter view.** Press `P` and keep the new window on your own screen. It shows the notes, the next stop and a clock, and it stays in step with the main window in both directions.
 
-**Jumping to a stop.** The address ends in the stop number, for example `…/stray-dog-3d/#/7` for Table 2. The dots along the bottom line also jump.
+**Jumping to a stop.** The address ends in the stop number, for example `…/stray-dog-3d/#/8` for Table 2. The dots along the bottom line also jump.
 
 **No internet in the room?** Run it from your laptop:
 
@@ -58,7 +73,7 @@ npm run dev
 
 | To change | Edit |
 | --- | --- |
-| The text, notes, camera position and time of day of each stop | `src/data/stops.js` |
+| The text, charts, notes, camera position and time of day of each stop | `src/data/stops.js` |
 | The 25 items, their categories and strategy codes | `src/data/items.js` |
 | The buildings, tree, tower and outskirts | `src/world/town.js` |
 | The people, the dog, the crows and the sparrows | `src/world/figures.js` |
@@ -66,7 +81,7 @@ npm run dev
 | The light from noon to dusk | `src/world/sky.js` |
 | Colours, type and layout | `src/styles.css` |
 
-The tables on screen are computed from `src/data/items.js`, so they cannot drift apart from the list. `npm run check` confirms that the list still gives the totals of Tables 1 and 2 of the paper.
+The charts on screen are computed from `src/data/items.js`, so they cannot drift apart from the list. `npm run check` confirms that the list still gives the totals of Tables 1 and 2 of the paper.
 
 Adding `?still=1` to the address freezes all motion, which is useful for screenshots.
 

@@ -8,6 +8,7 @@ import { smoothstep } from './util.js';
 // Everything a stop can change in the square, each from 0 to 1.
 export const DEFAULT_PARAMS = {
   markers: 0, // the 25 item markers
+  pairs: 0, // each marker shows its two renderings as two bricks
   walls: 0, // the two brick walls of Table 2
   desertN: 0,
   desertS: 0,
@@ -109,7 +110,7 @@ export function createWorld(canvas) {
     figures.ending.visible = atRoadside;
     figures.update(time, still);
 
-    markers.update(params.markers, still ? 0 : time);
+    markers.update(params.markers, still ? 0 : time, params.pairs);
     walls.update(params.walls);
 
     const dusk = smoothstep(0.72, 1, tod);

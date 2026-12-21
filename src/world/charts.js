@@ -41,6 +41,14 @@ export function buildMarkers(scene) {
   const pole = new THREE.CylinderGeometry(0.03, 0.03, 1, 5);
   pole.translate(0, 0.5, 0);
   const poleMaterial = new THREE.MeshBasicMaterial({ color: '#f3e7cf', depthTest: false, transparent: true });
+  const pairBrick = new THREE.BoxGeometry(0.95, 0.62, 0.5);
+  const pairEdges = new THREE.EdgesGeometry(pairBrick);
+  const flat = { flatShading: true, depthTest: false, transparent: true };
+  const pairLook = {
+    kept: new THREE.MeshLambertMaterial({ color: GLAZE.clone(), emissive: GLAZE.clone().multiplyScalar(0.4), ...flat }),
+    replaced: new THREE.MeshLambertMaterial({ color: '#c9a273', emissive: '#3a2a18', ...flat }),
+    deleted: new THREE.LineBasicMaterial({ color: '#f6eddd', depthTest: false, transparent: true }),
+  };
   const markers = ITEMS.map((item, i) => {
     const [x, y, z] = ITEM_SPOTS[item.no];
     const height = item.no === 8 ? 21 : 2.7 + (i % 3) * 0.8;
@@ -61,15 +69,29 @@ export function buildMarkers(scene) {
     stem.renderOrder = 20;
     gem.renderOrder = 21;
     holder.add(stem, gem);
+    // the item's two renderings as two bricks: Spooner's to the west (left), Bashiri's to the east
+    const pair = new THREE.Group();
+    pair.position.y = height + 0.36;
+    const same = item.spooner.code === item.bashiri.code;
+    ['spooner', 'bashiri'].forEach((who, side) => {
+      const k = item[who].code === 'D' ? 'deleted' : STRATEGY[item[who].code].group === 'conservation' ? 'kept' : 'replaced';
+      const brick = k === 'deleted' ? new THREE.LineSegments(pairEdges, pairLook.deleted) : new THREE.Mesh(pairBrick, pairLook[k]);
+      brick.position.x = (side === 0 ? -1 : 1) * (same ? 0.475 : 0.56);
+      brick.renderOrder = 22;
+      pair.add(brick);
+    });
+    pair.visible = false;
+    holder.add(pair);
     holder.visible = false;
     group.add(holder);
-    return { item, holder, gem, material, top: new THREE.Vector3(x, y + height + 0.75, z), order: i };
+    return { item, holder, gem, pair, material, top: new THREE.Vector3(x, y + height + 0.95, z), order: i };
   });
   scene.add(group);
 
   let highlight = null;
+  let chosen = null;
 
-  function update(amount, time) {
+  function update(amount, time, pairs = 0) {
     const on = amount > 0.002;
     group.visible = on;
     if (!on) return;
@@ -78,11 +100,16 @@ export function buildMarkers(scene) {
       m.holder.visible = local > 0;
       const s = Math.max(0.001, easeOutBack(local));
       m.holder.scale.set(1, s, 1);
-      const lit = !highlight || m.item.cat === highlight;
+      const lit = (!highlight || m.item.cat === highlight) && (!chosen || m.item.no === chosen);
+      // the gem gives way to the pair of bricks
+      const split = clamp01(pairs * 1.6 - (m.order / markers.length) * 0.6);
+      m.gem.visible = split < 0.98;
       m.gem.rotation.y = time * 0.6 + m.order;
-      m.gem.scale.setScalar(lit ? 1 : 0.55);
+      m.gem.scale.setScalar((lit ? 1 : 0.55) * (1 - split));
       m.material.color.copy(lit ? GLAZE : DIM);
       m.material.emissive.copy(lit ? GLAZE : DIM).multiplyScalar(lit ? 0.45 : 0.05);
+      m.pair.visible = split > 0.02;
+      m.pair.scale.setScalar(split * (lit ? (chosen ? 1.35 : 1) : 0.5));
     }
   }
 
@@ -91,6 +118,9 @@ export function buildMarkers(scene) {
     update,
     setHighlight(cat) {
       highlight = cat;
+    },
+    setItem(no) {
+      chosen = no;
     },
   };
 }

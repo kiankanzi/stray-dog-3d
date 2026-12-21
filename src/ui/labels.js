@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { ITEMS, totals } from '../data/items.js';
+import { kind } from '../data/stops.js';
 
 // Short captions pinned to things in the square. Each belongs to a group that a stop can switch on.
 export function createLabels(container, world) {
@@ -17,6 +18,11 @@ export function createLabels(container, world) {
   }
 
   const fa = (text) => `<span lang="fa" dir="rtl">${text}</span>`;
+  // an item's two outcomes as two small bricks: Spooner's on the left, Bashiri's on the right
+  const outcome = (no) => {
+    const item = ITEMS.find((i) => i.no === no);
+    return `<span class="tag-pair"><i class="dot dot-${kind(item.spooner.code)}"></i><i class="dot dot-${kind(item.bashiri.code)}"></i></span>`;
+  };
   const a = world.anchors;
 
   // the 25 items, each standing where it belongs
@@ -32,12 +38,12 @@ export function createLabels(container, world) {
     add('walls', a.walls[who], `<b>${name}</b>conservation ${t.conservation}, substitution ${t.substitution}`, 'is-wall');
   }
 
-  add('food', a.bowls, fa('شیربرنج'), 'is-fa');
-  add('food', a.seeds, fa('تخمه کدو'), 'is-fa');
-  add('jub', a.jub, fa('جوی'), 'is-fa');
-  add('jub', a.rahAb, fa('راه آب'), 'is-fa');
-  add('wash', a.wash, fa('آب کر'), 'is-fa');
-  add('curse', a.curse, fa('بدمسب صاحاب!'), 'is-fa');
+  add('food', a.bowls, fa('شیربرنج') + outcome(5), 'is-fa');
+  add('food', a.seeds, fa('تخمه کدو') + outcome(6), 'is-fa');
+  add('jub', a.jub, fa('جوی') + outcome(7), 'is-fa');
+  add('jub', a.rahAb, fa('راه آب') + outcome(16), 'is-fa');
+  add('wash', a.wash, fa('آب کر') + outcome(22), 'is-fa');
+  add('curse', a.curse, fa('بدمسب صاحاب!') + outcome(11), 'is-fa');
 
   // where each translator puts the foreign marks
   add('lensPlace', a.jubNear, '<i>jub</i>', 'is-mark');
@@ -49,6 +55,7 @@ export function createLabels(container, world) {
 
   let active = new Set();
   let highlight = null;
+  let chosen = null;
 
   const placed = [];
 
@@ -72,7 +79,10 @@ export function createLabels(container, world) {
         tag.shown = on;
         tag.el.style.opacity = on ? '1' : '0';
       }
-      if (tag.extra) tag.el.classList.toggle('is-quiet', Boolean(highlight) && tag.extra.item.cat !== highlight);
+      if (tag.extra) {
+        const quiet = (Boolean(highlight) && tag.extra.item.cat !== highlight) || (Boolean(chosen) && tag.extra.item.no !== chosen);
+        tag.el.classList.toggle('is-quiet', quiet);
+      }
     }
 
     // The 25 item labels crowd each other from above, so lift the ones that would overlap.
@@ -108,6 +118,9 @@ export function createLabels(container, world) {
     },
     setHighlight(cat) {
       highlight = cat;
+    },
+    setItem(no) {
+      chosen = no;
     },
     count: ITEMS.length,
   };

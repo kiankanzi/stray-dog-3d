@@ -1,6 +1,6 @@
 import '@fontsource-variable/markazi-text';
 import * as THREE from 'three';
-import { STOPS } from './data/stops.js';
+import { STOPS, itemDetail } from './data/stops.js';
 import { createWorld, DEFAULT_PARAMS } from './world/world.js';
 import { PLACES } from './world/town.js';
 import { clamp01, easeInOut, lerp } from './world/util.js';
@@ -23,8 +23,8 @@ function readIndex() {
 }
 
 // How fast each part of the scene comes and goes, per second.
-const RISE = { markers: 0.6, walls: 0.36, desertN: 0.75, desertS: 0.75, fieldsN: 0.75, fieldsS: 0.75, mudWall: 0.7, glowPlace: 1.1, glowPeople: 1.1 };
-const FALL = { markers: 3, walls: 3, desertN: 1.4, desertS: 1.4, fieldsN: 1.4, fieldsS: 1.4, mudWall: 1.4, glowPlace: 2, glowPeople: 2 };
+const RISE = { markers: 0.6, pairs: 0.7, walls: 0.36, desertN: 0.75, desertS: 0.75, fieldsN: 0.75, fieldsS: 0.75, mudWall: 0.7, glowPlace: 1.1, glowPeople: 1.1 };
+const FALL = { markers: 3, pairs: 2.5, walls: 3, desertN: 1.4, desertS: 1.4, fieldsN: 1.4, fieldsS: 1.4, mudWall: 1.4, glowPlace: 2, glowPeople: 2 };
 
 if (query.has('presenter')) {
   createPresenter(document.getElementById('presenter'), readIndex());
@@ -171,6 +171,36 @@ async function boot() {
     }
   }
 
+  function setItem(no) {
+    if (world) world.markers.setItem(no);
+    if (labels) labels.setItem(no);
+  }
+
+  // Pointing at a pair of bricks shows that item's two renderings and picks it out in the square.
+  function wirePairs() {
+    const buttons = [...panel.querySelectorAll('.pairbtn')];
+    const detail = panel.querySelector('.mx-detail');
+    if (!buttons.length || !detail) return;
+    const idle = detail.innerHTML;
+    let sticky = null;
+    const show = (no) => {
+      setItem(no);
+      detail.innerHTML = no ? itemDetail(no) : idle;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(Number(button.dataset.no) === sticky));
+    };
+    for (const button of buttons) {
+      const no = Number(button.dataset.no);
+      button.addEventListener('pointerenter', () => show(no));
+      button.addEventListener('focus', () => show(no));
+      button.addEventListener('pointerleave', () => show(sticky));
+      button.addEventListener('blur', () => show(sticky));
+      button.addEventListener('click', () => {
+        sticky = sticky === no ? null : no;
+        show(sticky ?? no);
+      });
+    }
+  }
+
   function showStop(stop) {
     body.dataset.layout = stop.layout;
     body.dataset.wide = stop.wide ? 'true' : 'false';
@@ -180,7 +210,9 @@ async function boot() {
     fitPanel();
     stickyCategory = null;
     setHighlight(null);
+    setItem(null);
     wireCategories();
+    wirePairs();
     measureShift();
   }
 
@@ -442,7 +474,10 @@ async function boot() {
       eye.copy(current.look).add(offset);
       eye.y = Math.max(0.5, eye.y + (STILL ? 0 : Math.sin(time * 0.23) * 0.03));
       camera.position.copy(eye);
-      camera.fov = current.fov;
+      // on squarer screens and phones the free part of the frame is narrow, so widen the lens to keep the subject in it
+      const freeWidth = Math.max(1, width - 2 * Math.abs(shift.x));
+      const widen = Math.min(1.6, Math.max(1, height / freeWidth));
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(current.fov) / 2) * widen));
       camera.setViewOffset(width, height, -shift.x, shift.y, width, height);
       camera.lookAt(current.look);
       world.apply(params, current.tod, current.look, time, STILL);
