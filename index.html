@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Stray Dog in two translations: a walk through the square of Varamin</title>
+    <meta
+      name="description"
+      content="A guided 3D presentation of a term paper on culture-specific items in Sadeq Hedayat's “The Stray Dog” and its English translations by Brian Spooner and Iraj Bashiri."
+    />
+    <meta name="theme-color" content="#2a1f28" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232a1f28'/%3E%3Cpath d='M16 5l8 11-8 11-8-11z' fill='%2345cdbd'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <main id="stage">
+      <article id="panel" tabindex="-1"></article>
+    </main>
+
+    <aside id="notes" hidden aria-label="Speaker notes">
+      <h2>Notes for this stop</h2>
+      <p id="notes-text"></p>
+    </aside>
+
+    <footer id="route">
+      <p class="where"><span id="where-section"></span><span id="where-count"></span></p>
+      <ol id="ticks" aria-label="Stops of the walk"></ol>
+      <div class="controls">
+        <button type="button" id="btn-prev" aria-label="Previous stop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" id="btn-next" aria-label="Next stop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button type="button" id="btn-notes" class="text" aria-pressed="false" aria-controls="notes">Notes</button>
+        <button type="button" id="btn-items" class="text">All 25 items</button>
+        <button type="button" id="btn-keys" class="text" aria-expanded="false" aria-controls="keys">Keys</button>
+      </div>
+    </footer>
+
+    <div id="keys" hidden>
+      <dl>
+        <dt>→ Space PageDown</dt><dd>Next stop</dd>
+        <dt>← PageUp</dt><dd>Previous stop</dd>
+        <dt>Home, End</dt><dd>First stop, last stop</dd>
+        <dt>N</dt><dd>Show or hide the notes</dd>
+        <dt>A</dt><dd>Open the list of all 25 items</dd>
+        <dt>P</dt><dd>Open the presenter view in a second window</dd>
+        <dt>F</dt><dd>Full screen</dd>
+        <dt>Drag</dt><dd>Look around from where you stand</dd>
+      </dl>
+    </div>
+
+    <dialog id="appendix" aria-labelledby="appendix-title">
+      <header>
+        <h2 id="appendix-title">The 25 culture-specific items and their renderings</h2>
+        <button type="button" id="appendix-close" class="text">Close</button>
+      </header>
+      <div id="appendix-filters"></div>
+      <div id="appendix-body"></div>
+    </dialog>
+
+    <section id="presenter" hidden></section>
+
+    <noscript>
+      <p class="noscript">This presentation needs JavaScript to draw the square of Varamin.</p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
