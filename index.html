@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Stray Dog in two translations</title>
+    <meta
+      name="description"
+      content="A 3D chart presentation of a term paper on culture-specific items in Sadeq Hedayat's “The Stray Dog” and its English translations by Brian Spooner and Iraj Bashiri."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Stray Dog in two translations" />
+    <meta property="og:description" content="25 culture-specific items, two English translations, 50 blocks: Hedayat's story as plain 3D charts." />
+    <meta property="og:image" content="https://kiankanzi.github.io/stray-dog-3d/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='12' height='26' rx='1.5' fill='%23257de0'/%3E%3Crect x='17' y='12' width='12' height='17' rx='1.5' fill='%23f47230'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Dy7JmqT5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C35MabvW.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <main id="stage">
+      <article id="panel" tabindex="-1" aria-live="polite"></article>
+    </main>
+
+    <aside id="notes" hidden aria-label="Speaker notes">
+      <h2>Notes for this slide</h2>
+      <p id="notes-text"></p>
+    </aside>
+
+    <footer id="route">
+      <p class="where"><span id="where-section"></span><span id="where-count"></span></p>
+      <ol id="ticks" aria-label="Slides"></ol>
+      <div class="controls">
+        <button type="button" id="btn-prev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" id="btn-next" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button type="button" id="btn-notes" class="text" aria-pressed="false" aria-controls="notes">Notes</button>
+        <button type="button" id="btn-items" class="text">All 25 items</button>
+        <button type="button" id="btn-keys" class="text" aria-expanded="false" aria-controls="keys">Keys</button>
+      </div>
+    </footer>
+
+    <div id="keys" hidden>
+      <dl>
+        <dt>→ Space PageDown</dt><dd>Next slide</dd>
+        <dt>← PageUp</dt><dd>Previous slide</dd>
+        <dt>Home, End</dt><dd>First slide, last slide</dd>
+        <dt>N</dt><dd>Show or hide the notes</dd>
+        <dt>A</dt><dd>Open the list of all 25 items</dd>
+        <dt>P</dt><dd>Open the presenter view in a second window</dd>
+        <dt>F</dt><dd>Full screen</dd>
+        <dt>Point at a block</dt><dd>Read the item and its two renderings</dd>
+        <dt>Drag</dt><dd>Turn the chart</dd>
+      </dl>
+    </div>
+
+    <dialog id="appendix" aria-labelledby="appendix-title">
+      <header>
+        <h2 id="appendix-title">The 25 culture-specific items and their renderings</h2>
+        <button type="button" id="appendix-close" class="text">Close</button>
+      </header>
+      <div id="appendix-filters"></div>
+      <div id="appendix-body"></div>
+    </dialog>
+
+    <div id="tooltip" role="status" hidden></div>
+
+    <section id="presenter" hidden></section>
+
+    <noscript>
+      <p class="noscript">This presentation needs JavaScript to draw its charts.</p>
+    </noscript>
+
+  </body>
+</html>
