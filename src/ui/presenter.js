@@ -46,7 +46,7 @@ export function createPresenter(root, start) {
         <button type="button" data-act="clock">Start the clock</button>
         <button type="button" data-act="reset">Reset</button>
       </div>
-      <p class="pv-label">Stop</p>
+      <p class="pv-label">Slide</p>
       <p class="pv-count"></p>
       <p class="pv-label">Next</p>
       <p class="pv-next"></p>
@@ -66,7 +66,7 @@ export function createPresenter(root, start) {
     el('h1').textContent = stop.title;
     el('.pv-notes').textContent = stop.notes;
     el('.pv-count').textContent = `${index + 1} of ${STOPS.length}`;
-    el('.pv-next').textContent = index < STOPS.length - 1 ? STOPS[index + 1].title : 'This is the last stop.';
+    el('.pv-next').textContent = index < STOPS.length - 1 ? STOPS[index + 1].title : 'This is the last slide.';
   }
 
   function tick() {

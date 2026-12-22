@@ -42,6 +42,21 @@ const same = ITEMS.filter((i) => i.spooner.code === i.bashiri.code).length;
 expect('same strategy', same, 10);
 expect('different strategies', ITEMS.length - same, 15);
 
+// Figures the charts add to the paper's own tables, all counted from Table A1
+const kept = (i, who) => STRATEGY[i[who].code].group === 'conservation';
+expect('religious items on page 11', ITEMS.filter((i) => i.cat === 'R' && i.page === 11).length, 4);
+expect('general in Spooner, close in Bashiri', ITEMS.filter((i) => i.spooner.code === 'AU' && i.bashiri.code === 'LT').map((i) => i.no), [5, 6, 10, 21, 23]);
+expect('kept items that are linguistic translation', ['spooner', 'bashiri'].map((who) => ITEMS.filter((i) => kept(i, who) && i[who].code === 'LT').length), [7, 11]);
+
+// Every view must place each rendering at most once, and the coded charts must place all 50
+const { VIEWS } = await import('../src/scene/views.js');
+for (const [name, view] of Object.entries(VIEWS)) {
+  expect(`${name}: slots`, view.blocks.length, 50);
+  if (['title', 'pages', 'twoWalls', 'rows25', 'categories', 'totals', 'strategies', 'crosstab', 'board', 'kept', 'conclusion'].includes(name)) {
+    expect(`${name}: blocks shown`, view.blocks.filter(Boolean).length, 50);
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

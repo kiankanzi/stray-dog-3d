@@ -2,7 +2,7 @@
   "name": "stray-dog-3d",
   "version": "1.0.0",
   "private": true,
-  "description": "A guided 3D presentation of a term paper on culture-specific items in Sadeq Hedayat's \"The Stray Dog\" and its two English translations.",
+  "description": "A 3D chart presentation of a term paper on culture-specific items in Sadeq Hedayat's \"The Stray Dog\" and its two English translations.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,7 @@
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/markazi-text": "^5.3.1",
+    "@fontsource-variable/vazirmatn": "^5.3.1",
     "three": "^0.188.0"
   },
   "devDependencies": {
