@@ -45,7 +45,7 @@ async function boot() {
 
   let stage = null;
   try {
-    stage = createStage(canvas);
+    stage = createStage(canvas, { calm: STILL || REDUCED });
   } catch (error) {
     console.warn('The 3D charts could not start, so the text is shown on its own.', error);
     body.classList.add('no-webgl');
@@ -350,7 +350,7 @@ async function boot() {
     fitPanel();
     if (!stage) return;
     stage.resize(width, height);
-    labels.setForm(SMALL.matches ? 'short' : width / height < 1.5 ? 'mid' : 'full');
+    labels.setForm(SMALL.matches ? 'short' : width / height < 1.5 || width < 1180 ? 'mid' : 'full');
     if (index >= 0) {
       flight = null;
       pose = poseFor(STOPS[index]);

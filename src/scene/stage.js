@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ITEMS } from '../data/items.js';
+import { moveDog, poseBlock } from './dog.js';
 import { COLOR, VIEWS, WHO } from './views.js';
 
 export const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -44,7 +45,8 @@ function frameGeometry() {
   return mergeGeometries(parts);
 }
 
-export function createStage(canvas) {
+/** `calm` switches off the motion that goes on by itself (the dog on the last slide). */
+export function createStage(canvas, { calm = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -96,8 +98,8 @@ export function createStage(canvas) {
       scene.add(holder);
       solid.userData.block = blocks.length;
       wire.userData.block = blocks.length;
-      const state = { p: new THREE.Vector3(), s: new THREE.Vector3(0.001, 0.001, 0.001), color: new THREE.Color(COLOR.idle), hollow: 0, letter: 0 };
-      blocks.push({ item, who, holder, solid, wire, top, front, material, frameMaterial, letterMaterial, state, from: null, to: null });
+      const state = { p: new THREE.Vector3(), s: new THREE.Vector3(0.001, 0.001, 0.001), q: new THREE.Quaternion(), color: new THREE.Color(COLOR.idle), hollow: 0, letter: 0 };
+      blocks.push({ item, who, holder, solid, wire, top, front, material, frameMaterial, letterMaterial, index: blocks.length, state, from: null, to: null });
     });
   });
 
@@ -106,11 +108,12 @@ export function createStage(canvas) {
   const paper = new THREE.Color('#ffffff');
 
   function paint(b) {
-    const { p, s, color, hollow, letter } = b.state;
+    const { p, s, q, color, hollow, letter } = b.state;
     const visible = s.y > 0.01;
     b.holder.visible = visible;
     if (!visible) return;
     b.holder.position.set(p.x, p.y + s.y / 2, p.z);
+    b.holder.quaternion.copy(q);
     b.solid.scale.copy(s).multiplyScalar(Math.max(0.001, 1 - hollow));
     b.solid.visible = hollow < 0.98;
     b.wire.scale.copy(s);
@@ -196,10 +199,20 @@ export function createStage(canvas) {
     duration = instant ? 0 : 1500;
     blocks.forEach((b, i) => {
       const target = view.blocks[i];
-      b.from = { p: b.state.p.clone(), s: b.state.s.clone(), color: b.state.color.clone(), hollow: b.state.hollow, letter: b.state.letter };
+// start from where the block really is, which on the last slide is somewhere in mid-wag
+      const seen = b.holder.visible;
+      const h = b.state.s.y / 2;
+      b.from = {
+        p: seen ? b.holder.position.clone().setY(b.holder.position.y - h) : b.state.p.clone(),
+        q: seen ? b.holder.quaternion.clone() : b.state.q.clone(),
+        s: b.state.s.clone(),
+        color: b.state.color.clone(),
+        hollow: b.state.hollow,
+        letter: b.state.letter,
+      };
       const t = target || { ...rest, p: b.state.s.y > 0.01 ? b.state.p.toArray() : [0, 0, 0] };
       b.face = t.face || 'front';
-      b.to = { p: new THREE.Vector3(...t.p), s: new THREE.Vector3(...t.s), color: new THREE.Color(t.color), hollow: t.hollow || 0, letter: t.letter || 0 };
+      b.to = { p: new THREE.Vector3(...t.p), q: t.q ? new THREE.Quaternion(...t.q) : new THREE.Quaternion(), s: new THREE.Vector3(...t.s), color: new THREE.Color(t.color), hollow: t.hollow || 0, letter: t.letter || 0 };
       // a block that was hidden grows where it is needed instead of flying in
       if (b.from.s.y <= 0.01) b.from.p.copy(b.to.p);
       b.delay = ((i * 7) % 50) / 50;
@@ -207,18 +220,25 @@ export function createStage(canvas) {
     if (instant) step(now, 0);
   }
 
+  // How far the dog's own motion has faded in: he settles first, then starts to wag.
+  const alive = (now) => (calm || currentName !== 'thanks' ? 0 : ease(clamp01((now - started - duration) / 700)));
+
   function step(now, dt) {
     const k = duration ? clamp01((now - started) / duration) : 1;
+    const life = alive(now);
+    if (life > 0) moveDog((now - started - duration) / 1000, life);
     for (const b of blocks) {
       if (!b.to) continue;
       const e = duration ? ease(clamp01(k * 1.45 - b.delay * 0.45)) : 1;
       b.state.p.lerpVectors(b.from.p, b.to.p, e);
       b.state.p.y += Math.sin(Math.PI * e) * Math.min(2.4, b.from.p.distanceTo(b.to.p) * 0.12);
       b.state.s.lerpVectors(b.from.s, b.to.s, e);
+      b.state.q.slerpQuaternions(b.from.q, b.to.q, e);
       b.state.color.lerpColors(b.from.color, b.to.color, e);
       b.state.hollow = b.from.hollow + (b.to.hollow - b.from.hollow) * e;
       b.state.letter = b.from.letter + (b.to.letter - b.from.letter) * e;
       paint(b);
+      if (life > 0) poseBlock(b.index, b.holder.position, b.holder.quaternion, b.solid.scale);
     }
     for (const [name, f] of Object.entries(furniture)) {
       const target = name === currentName ? 1 : 0;
@@ -245,6 +265,7 @@ export function createStage(canvas) {
     return true;
   }
   function pick(x, y, width, height) {
+    if (VIEWS[currentName].quiet) return null;
     ndc.set((x / width) * 2 - 1, -(y / height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hits = ray.intersectObjects(blocks.filter((b) => b.holder.visible).map((b) => (b.state.hollow > 0.5 ? b.wire : b.solid)), false);
@@ -343,7 +364,7 @@ export function createStage(canvas) {
     pick,
     clearPick: () => highlight(null),
     // true while blocks or axes are still moving
-    busy: (now) => now < started + duration + 900,
+    busy: (now) => now < started + duration + 900 || (currentName === 'thanks' && !calm),
     resize,
     render: () => renderer.render(scene, camera),
   };

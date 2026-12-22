@@ -148,6 +148,12 @@ h2 {
   unicode-bidi: isolate;
 }
 
+#panel .thanks {
+  font-size: 3.5rem;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
 #panel .title-fa {
   font-size: 5.6rem;
   font-weight: 700;
@@ -753,6 +759,10 @@ body.is-presenter :is(#scene, #labels, #stage, #route, #notes, #keys) {
   h2 {
     font-size: 1.35rem;
     margin-bottom: 0.7rem;
+  }
+  #panel .thanks {
+    font-size: 2.3rem;
+    margin: 0.6rem 0 1.2rem;
   }
   #panel .title-fa {
     font-size: 3.4rem;

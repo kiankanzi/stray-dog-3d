@@ -1,3 +1,4 @@
+import { dogView } from './dog.js';
 import { CATEGORIES, CATEGORY_ORDER, ITEMS, STRATEGIES, STRATEGY, USED_STRATEGIES, totals } from '../data/items.js';
 
 // Every chart in the talk is an arrangement of the same 50 blocks: one block for each rendering.
@@ -356,4 +357,5 @@ export const VIEWS = {
   kept: keptSplit(),
   marks: markGrid(),
   conclusion: conclusion(),
+  thanks: dogView,
 };

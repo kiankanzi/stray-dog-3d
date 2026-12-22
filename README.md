@@ -15,6 +15,8 @@ The paper follows 25 culture-specific items through two translations, which give
 | Green | A mark that sounds foreign to an English reader |
 | Grey | Not coded, or not the subject of the chart |
 
+On the last slide the blocks come together as Pat, the dog of the story, who sits, looks at the audience and wags his tail. He sits still on a device that is set to reduce motion.
+
 Each slide has a headline, a chart and a line or two of text. The full explanation is in the notes (`N`) and in the presenter view (`P`).
 
 ## Presenting
@@ -70,6 +72,7 @@ npm run dev
 | The text and notes of each slide, and which chart it shows | `src/data/stops.js` |
 | The 25 items, their categories and strategy codes | `src/data/items.js` |
 | How the blocks are arranged, coloured and labelled in each chart | `src/scene/views.js` |
+| The dog on the last slide: his 50 parts and how he moves | `src/scene/dog.js` |
 | Light, camera and motion | `src/scene/stage.js` |
 | Type and layout of the page | `src/styles.css` |
 

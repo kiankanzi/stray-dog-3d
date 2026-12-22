@@ -336,7 +336,17 @@ export const STOPS = [
       <h2>Where the foreign marks fall matters as much as how many there are</h2>
       <p>The bars count the choices. The grid shows where the reader notices them.</p>
       <p>The two versions give different pictures of the society that destroys the dog.</p>`,
-    notes: `I compared 25 culture-specific items of the story in the two translations. Most belong to material culture, and a small group of religious items carries the central idea of the story. Spooner’s translation substitutes more than it conserves, 56 percent against 44, mainly through general words and items of the target culture. Bashiri’s conserves more than it substitutes, 68 percent against 32, mainly through close translation and glosses. Overall, Spooner’s is the more domesticating translation, except for the word “jub”, and Bashiri’s the more foreignizing, except for the shops and one curse. The comparison also showed that counting strategies is not enough, because where the foreign marks fall matters as much as how many there are. Spooner puts them on the place and Bashiri on the people and their religion, so the two versions give different pictures of the society that destroys the dog. A larger study could add other stories that both translators have translated, such as “Three Drops of Blood”, to see whether these patterns belong to the translators or only to this story. For questions, the full list of 25 items is one key away: press A.`,
+    notes: `I compared 25 culture-specific items of the story in the two translations. Most belong to material culture, and a small group of religious items carries the central idea of the story. Spooner’s translation substitutes more than it conserves, 56 percent against 44, mainly through general words and items of the target culture. Bashiri’s conserves more than it substitutes, 68 percent against 32, mainly through close translation and glosses. Overall, Spooner’s is the more domesticating translation, except for the word “jub”, and Bashiri’s the more foreignizing, except for the shops and one curse. The comparison also showed that counting strategies is not enough, because where the foreign marks fall matters as much as how many there are. Spooner puts them on the place and Bashiri on the people and their religion, so the two versions give different pictures of the society that destroys the dog. A larger study could add other stories that both translators have translated, such as “Three Drops of Blood”, to see whether these patterns belong to the translators or only to this story.`,
+  },
+  {
+    id: 'thanks',
+    section: 'Thank you',
+    title: 'Thank you for your time',
+    view: 'thanks',
+    layout: 'title',
+    html: `
+      <h2 class="thanks">Thank you for your time</h2>`,
+    notes: `Thank you for your time. The dog is Pat, built from the same 50 blocks as every chart in this talk. For questions, the full list of 25 items is one key away: press A.`,
   },
 ];
 

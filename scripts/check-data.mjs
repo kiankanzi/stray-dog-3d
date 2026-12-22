@@ -52,7 +52,7 @@ expect('kept items that are linguistic translation', ['spooner', 'bashiri'].map(
 const { VIEWS } = await import('../src/scene/views.js');
 for (const [name, view] of Object.entries(VIEWS)) {
   expect(`${name}: slots`, view.blocks.length, 50);
-  if (['title', 'pages', 'twoWalls', 'rows25', 'categories', 'totals', 'strategies', 'crosstab', 'board', 'kept', 'conclusion'].includes(name)) {
+  if (['title', 'pages', 'twoWalls', 'rows25', 'categories', 'totals', 'strategies', 'crosstab', 'board', 'kept', 'conclusion', 'thanks'].includes(name)) {
     expect(`${name}: blocks shown`, view.blocks.filter(Boolean).length, 50);
   }
 }
